@@ -1,0 +1,5 @@
+{
+  "REVOPUSH_API_TOKEN": "mobile-build-prod/REVOPUSH_API_TOKEN",
+  "SLACK_BOT_TOKEN": "mobile-slack/SLACK_BOT_TOKEN",
+  "SLACK_RELEASE_CHANNEL": "mobile-slack/SLACK_RELEASE_CHANNEL"
+}

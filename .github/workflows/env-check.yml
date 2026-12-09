@@ -9,9 +9,24 @@ jobs:
     runs-on: ubuntu-latest
     environment: ${{ matrix.env }}
     steps:
-      # base64, so Actions doesn't mask the (mock) values in the log
+      - uses: actions/checkout@v4
       - env:
-          SECRETS: ${{ toJSON(secrets) }}
-          CHANNEL: ${{ vars.SLACK_RELEASE_CHANNEL }}
+          EXPO_ACCOUNT_NAME: ${{ secrets.EXPO_ACCOUNT_NAME }}
+          EXPO_APPLE_TEAM_ID: ${{ secrets.EXPO_APPLE_TEAM_ID }}
+          EXPO_APPLE_TEAM_TYPE: ${{ secrets.EXPO_APPLE_TEAM_TYPE }}
+          EXPO_ASC_API_KEY_PATH_BASE64: ${{ secrets.EXPO_ASC_API_KEY_PATH_BASE64 }}
+          EXPO_ASC_ISSUER_ID: ${{ secrets.EXPO_ASC_ISSUER_ID }}
+          EXPO_ASC_KEY_ID: ${{ secrets.EXPO_ASC_KEY_ID }}
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          GOOGLE_APPLICATION_CREDENTIALS_BASE64: ${{ secrets.GOOGLE_APPLICATION_CREDENTIALS_BASE64 }}
+          PLAY_STORE_JSON_KEY_BASE64: ${{ secrets.PLAY_STORE_JSON_KEY_BASE64 }}
+          POSTHOG_CLI_API_KEY: ${{ secrets.POSTHOG_CLI_API_KEY }}
+          POSTHOG_CLI_HOST: ${{ secrets.POSTHOG_CLI_HOST }}
+          POSTHOG_CLI_PROJECT_ID: ${{ secrets.POSTHOG_CLI_PROJECT_ID }}
+          REVOPUSH_API_TOKEN: ${{ secrets.REVOPUSH_API_TOKEN }}
+          REVOPUSH_PRIVATE_KEY_BASE64: ${{ secrets.REVOPUSH_PRIVATE_KEY_BASE64 }}
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_RELEASE_CHANNEL: ${{ vars.SLACK_RELEASE_CHANNEL }}
         run: |
-          echo "ENVCHECK ${{ matrix.env }} $(jq -c --arg ch "$CHANNEL" 'del(.github_token) + {SLACK_RELEASE_CHANNEL: $ch}' <<<"$SECRETS" | base64 -w0)"
+          result=$(jq -c --slurpfile managed expected/managed.json '. as $exp | $managed[0] | map(. as $k | (env[$k] // "") as $v | (if $exp | has($k) then (if $v == $exp[$k] then "ok" elif $v == "" then "missing" else "wrong" end) elif $v != "" then "unexpected" else empty end) as $s | {($k): $s}) | add' "expected/${{ matrix.env }}.json")
+          echo "ENVCHECK ${{ matrix.env }} $result"
