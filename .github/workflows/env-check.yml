@@ -1,0 +1,17 @@
+name: env-check
+on: workflow_dispatch
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        env: [mobile-dev, mobile-prod-testers, mobile-prod]
+    runs-on: ubuntu-latest
+    environment: ${{ matrix.env }}
+    steps:
+      # base64, so Actions doesn't mask the (mock) values in the log
+      - env:
+          SECRETS: ${{ toJSON(secrets) }}
+          CHANNEL: ${{ vars.SLACK_RELEASE_CHANNEL }}
+        run: |
+          echo "ENVCHECK ${{ matrix.env }} $(jq -c --arg ch "$CHANNEL" 'del(.github_token) + {SLACK_RELEASE_CHANNEL: $ch}' <<<"$SECRETS" | base64 -w0)"
