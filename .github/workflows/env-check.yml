@@ -11,18 +11,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - env:
-          EXPO_ACCOUNT_NAME: ${{ secrets.EXPO_ACCOUNT_NAME }}
-          EXPO_APPLE_TEAM_ID: ${{ secrets.EXPO_APPLE_TEAM_ID }}
-          EXPO_APPLE_TEAM_TYPE: ${{ secrets.EXPO_APPLE_TEAM_TYPE }}
+          EXPO_ACCOUNT_NAME: ${{ vars.EXPO_ACCOUNT_NAME }}
+          EXPO_APPLE_TEAM_ID: ${{ vars.EXPO_APPLE_TEAM_ID }}
+          EXPO_APPLE_TEAM_TYPE: ${{ vars.EXPO_APPLE_TEAM_TYPE }}
           EXPO_ASC_API_KEY_PATH_BASE64: ${{ secrets.EXPO_ASC_API_KEY_PATH_BASE64 }}
-          EXPO_ASC_ISSUER_ID: ${{ secrets.EXPO_ASC_ISSUER_ID }}
-          EXPO_ASC_KEY_ID: ${{ secrets.EXPO_ASC_KEY_ID }}
+          EXPO_ASC_ISSUER_ID: ${{ vars.EXPO_ASC_ISSUER_ID }}
+          EXPO_ASC_KEY_ID: ${{ vars.EXPO_ASC_KEY_ID }}
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
           GOOGLE_APPLICATION_CREDENTIALS_BASE64: ${{ secrets.GOOGLE_APPLICATION_CREDENTIALS_BASE64 }}
           PLAY_STORE_JSON_KEY_BASE64: ${{ secrets.PLAY_STORE_JSON_KEY_BASE64 }}
           POSTHOG_CLI_API_KEY: ${{ secrets.POSTHOG_CLI_API_KEY }}
-          POSTHOG_CLI_HOST: ${{ secrets.POSTHOG_CLI_HOST }}
-          POSTHOG_CLI_PROJECT_ID: ${{ secrets.POSTHOG_CLI_PROJECT_ID }}
+          POSTHOG_CLI_HOST: ${{ vars.POSTHOG_CLI_HOST }}
+          POSTHOG_CLI_PROJECT_ID: ${{ vars.POSTHOG_CLI_PROJECT_ID }}
           REVOPUSH_API_TOKEN: ${{ secrets.REVOPUSH_API_TOKEN }}
           REVOPUSH_PRIVATE_KEY_BASE64: ${{ secrets.REVOPUSH_PRIVATE_KEY_BASE64 }}
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
